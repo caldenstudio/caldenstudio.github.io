@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CaldenGames – Bağlanıyor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Bağlanıyor…</h1>
+<p id="msg">CaldenGames Publisher'a yönlendiriliyorsun.</p>
+</main>
+<script>
+  // Instagram yalnızca HTTPS redirect kabul eder. Bu sayfa code/state'i
+  // bilgisayardaki yerel CLI'ya (localhost:8724) iletir. Hiçbir veri saklanmaz.
+  var q = window.location.search;
+  if (q) {
+    window.location.replace('http://localhost:8724/callback' + q);
+  } else {
+    document.getElementById('msg').textContent = 'Eksik parametre. Bu pencereyi kapatabilirsin.';
+  }
+</script>
+</body>
+</html>
